@@ -1,0 +1,992 @@
+---
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <meta
+      name="description"
+      content="ITGroup — інноваційні IT-рішення для вашого бізнесу"
+    />
+    <title>ITGroup — Інноваційні IT-рішення</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Scanlines overlay -->
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <!-- Animated grid background -->
+    <div class="grid-bg" aria-hidden="true"></div>
+
+    <!-- Floating particles -->
+    <canvas id="particles" aria-hidden="true"></canvas>
+
+    <!-- Corner decorations -->
+    <div class="corner corner-tl" aria-hidden="true"></div>
+    <div class="corner corner-tr" aria-hidden="true"></div>
+    <div class="corner corner-bl" aria-hidden="true"></div>
+    <div class="corner corner-br" aria-hidden="true"></div>
+
+    <main>
+      <!-- Header with logo -->
+      <header class="header">
+        <div class="logo-container">
+          <div class="logo-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 60 60"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <polygon
+                points="30,3 57,18 57,42 30,57 3,42 3,18"
+                stroke="currentColor"
+                stroke-width="1.5"
+                fill="none"
+                opacity="0.4"></polygon>
+              <polygon
+                points="30,10 50,21 50,39 30,50 10,39 10,21"
+                stroke="currentColor"
+                stroke-width="1"
+                fill="none"
+                opacity="0.6"></polygon>
+              <text
+                x="50%"
+                y="54%"
+                dominant-baseline="middle"
+                text-anchor="middle"
+                font-family="Orbitron,sans-serif"
+                font-size="14"
+                font-weight="900"
+                fill="currentColor">IT</text
+              >
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-main">ITGroup</span>
+            <span class="logo-sub">// TECHNOLOGIES</span>
+          </div>
+        </div>
+        <div class="status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text">SYSTEM ONLINE</span>
+        </div>
+      </header>
+
+      <!-- Hero section -->
+      <section class="hero">
+        <div class="hero-tag">[ INITIALIZING... ]</div>
+
+        <div class="typewriter-wrapper" aria-label="Ми створюємо щось потужне">
+          <p class="typewriter" id="typewriter"></p>
+          <span class="cursor" aria-hidden="true">█</span>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-block">
+          <div class="progress-label">
+            <span class="mono">LOADING_PROGRESS</span>
+            <span class="mono progress-pct" id="progressPct">0%</span>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-valuenow="73"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div class="progress-fill" id="progressFill"></div>
+            <div class="progress-glow"></div>
+          </div>
+        </div>
+
+        <!-- Stats row -->
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-num" data-target="150">0</span>
+            <span class="stat-label">Проєктів</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true">//</div>
+          <div class="stat">
+            <span class="stat-num" data-target="8">0</span>
+            <span class="stat-label">Років досвіду</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true">//</div>
+          <div class="stat">
+            <span class="stat-num" data-target="40">0</span>
+            <span class="stat-label">Спеціалістів</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact cards -->
+      <section class="contacts" aria-label="Контакти">
+        <div class="section-label mono">// CONNECT_WITH_US</div>
+        <div class="cards">
+          <a
+            href="mailto:itgroup.ceo10@gmail.com"
+            class="card"
+            aria-label="Написати нам"
+          >
+            <div class="card-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                ></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <div class="card-content">
+              <span class="card-label">Email</span>
+              <span class="card-value">itgroup.ceo10@gmail.com</span>
+            </div>
+            <div class="card-arrow" aria-hidden="true">→</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Services tags -->
+      <section class="services" aria-label="Напрямки">
+        <div class="section-label mono">// OUR_SERVICES</div>
+        <div class="tags">
+          <span class="tag">Web Development</span>
+          <span class="tag">Mobile Apps</span>
+          <span class="tag">Cloud Solutions</span>
+          <span class="tag">AI & ML</span>
+          <span class="tag">Cybersecurity</span>
+          <span class="tag">DevOps</span>
+          <span class="tag">UI/UX Design</span>
+          <span class="tag">Data Analytics</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span class="mono footer-copy"
+        >© {year} ITGroup. All rights reserved.</span
+      >
+      <span class="mono footer-ver">v2.0.{year}</span>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --cyan: #00f5ff;
+    --cyan-dim: #00c4cc;
+    --blue: #0066ff;
+    --purple: #7b2fff;
+    --bg: #030712;
+    --bg-card: #0d1117;
+    --bg-card-hover: #131920;
+    --text: #e2e8f0;
+    --text-dim: #64748b;
+    --border: rgba(0, 245, 255, 0.15);
+    --glow: 0 0 20px rgba(0, 245, 255, 0.3);
+    --glow-strong: 0 0 40px rgba(0, 245, 255, 0.5);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Inter", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ── Scanlines ── */
+  .scanlines {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    );
+  }
+
+  /* ── Grid background ── */
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(0, 245, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 245, 255, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridShift 20s linear infinite;
+  }
+
+  @keyframes gridShift {
+    0% {
+      background-position: 0 0;
+    }
+    100% {
+      background-position: 60px 60px;
+    }
+  }
+
+  /* Radial fade over grid */
+  .grid-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 80% 70% at 50% 40%,
+      transparent 40%,
+      var(--bg) 100%
+    );
+  }
+
+  /* ── Particles canvas ── */
+  #particles {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* ── Corner decorations ── */
+  .corner {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    z-index: 100;
+    opacity: 0.5;
+  }
+  .corner-tl {
+    top: 20px;
+    left: 20px;
+    border-top: 2px solid var(--cyan);
+    border-left: 2px solid var(--cyan);
+  }
+  .corner-tr {
+    top: 20px;
+    right: 20px;
+    border-top: 2px solid var(--cyan);
+    border-right: 2px solid var(--cyan);
+  }
+  .corner-bl {
+    bottom: 20px;
+    left: 20px;
+    border-bottom: 2px solid var(--cyan);
+    border-left: 2px solid var(--cyan);
+  }
+  .corner-br {
+    bottom: 20px;
+    right: 20px;
+    border-bottom: 2px solid var(--cyan);
+    border-right: 2px solid var(--cyan);
+  }
+
+  /* ── Main layout ── */
+  main {
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 24px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+    min-height: calc(100vh - 60px);
+  }
+
+  /* ── Header ── */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .logo-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-icon {
+    width: 56px;
+    height: 56px;
+    color: var(--cyan);
+    filter: drop-shadow(0 0 10px rgba(0, 245, 255, 0.6));
+    animation: logoSpin 8s linear infinite;
+  }
+
+  @keyframes logoSpin {
+    0% {
+      filter: drop-shadow(0 0 10px rgba(0, 245, 255, 0.6));
+    }
+    50% {
+      filter: drop-shadow(0 0 20px rgba(0, 245, 255, 0.9));
+    }
+    100% {
+      filter: drop-shadow(0 0 10px rgba(0, 245, 255, 0.6));
+    }
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logo-main {
+    font-family: "Orbitron", monospace;
+    font-weight: 900;
+    font-size: 1.6rem;
+    color: var(--cyan);
+    text-shadow: var(--glow);
+    letter-spacing: 0.1em;
+  }
+
+  .logo-sub {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.25em;
+    margin-top: 2px;
+  }
+
+  .status-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid rgba(0, 245, 255, 0.25);
+    border-radius: 2px;
+    background: rgba(0, 245, 255, 0.04);
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan);
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  .status-text {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 0.7rem;
+    color: var(--cyan);
+    letter-spacing: 0.2em;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 20px 0;
+  }
+
+  .hero-tag {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 0.8rem;
+    color: var(--cyan-dim);
+    letter-spacing: 0.3em;
+    opacity: 0.7;
+  }
+
+  .hero-title {
+    font-family: "Orbitron", monospace;
+    font-weight: 900;
+    font-size: clamp(2.2rem, 7vw, 5rem);
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+  }
+
+  /* Glitch effect */
+  .glitch {
+    position: relative;
+    color: var(--text);
+    display: inline-block;
+  }
+
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .glitch::before {
+    color: var(--cyan);
+    clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%);
+    transform: translate(-3px, 0);
+    animation: glitch1 4s infinite linear;
+    opacity: 0.8;
+  }
+
+  .glitch::after {
+    color: var(--purple);
+    clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+    transform: translate(3px, 0);
+    animation: glitch2 4s infinite linear;
+    opacity: 0.8;
+  }
+
+  @keyframes glitch1 {
+    0%,
+    90%,
+    100% {
+      transform: translate(0);
+      opacity: 0;
+    }
+    92% {
+      transform: translate(-4px, 1px);
+      opacity: 0.8;
+    }
+    94% {
+      transform: translate(3px, -1px);
+      opacity: 0.8;
+    }
+    96% {
+      transform: translate(-2px, 0);
+      opacity: 0.8;
+    }
+    98% {
+      transform: translate(0);
+      opacity: 0;
+    }
+  }
+
+  @keyframes glitch2 {
+    0%,
+    90%,
+    100% {
+      transform: translate(0);
+      opacity: 0;
+    }
+    93% {
+      transform: translate(4px, -1px);
+      opacity: 0.8;
+    }
+    95% {
+      transform: translate(-3px, 1px);
+      opacity: 0.8;
+    }
+    97% {
+      transform: translate(2px, 0);
+      opacity: 0.8;
+    }
+    99% {
+      transform: translate(0);
+      opacity: 0;
+    }
+  }
+
+  .gradient-text {
+    background: linear-gradient(90deg, var(--cyan), var(--blue), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 4s ease-in-out infinite;
+    background-size: 200% auto;
+  }
+
+  @keyframes gradientShift {
+    0% {
+      background-position: 0% center;
+    }
+    50% {
+      background-position: 100% center;
+    }
+    100% {
+      background-position: 0% center;
+    }
+  }
+
+  /* Typewriter */
+  .typewriter-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 1.5em;
+  }
+
+  .typewriter {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 1.05rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  .cursor {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 1.05rem;
+    color: var(--cyan);
+    animation: cursorBlink 1s step-end infinite;
+    line-height: 1;
+  }
+
+  @keyframes cursorBlink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* Progress */
+  .progress-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 600px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .progress-pct {
+    color: var(--cyan);
+  }
+
+  .progress-track {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 2px;
+    position: relative;
+    overflow: visible;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    border-radius: 2px;
+    transition: width 2s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+  }
+
+  .progress-fill::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow:
+      0 0 10px var(--cyan),
+      0 0 20px var(--cyan);
+  }
+
+  /* Stats */
+  .stats {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-num {
+    font-family: "Orbitron", monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--cyan);
+    text-shadow: 0 0 15px rgba(0, 245, 255, 0.5);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .stat-divider {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 1.5rem;
+    color: var(--border);
+    align-self: center;
+  }
+
+  /* ── Contacts ── */
+  .contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .section-label {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 0.75rem;
+    color: var(--cyan-dim);
+    letter-spacing: 0.3em;
+    opacity: 0.6;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0, 245, 255, 0.03), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .card::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    transition: width 0.4s ease;
+  }
+
+  .card:hover {
+    border-color: rgba(0, 245, 255, 0.4);
+    background: var(--bg-card-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 245, 255, 0.08);
+  }
+
+  .card:hover::before {
+    opacity: 1;
+  }
+  .card:hover::after {
+    width: 100%;
+  }
+
+  .card-icon {
+    width: 36px;
+    height: 36px;
+    color: var(--cyan);
+    flex-shrink: 0;
+    opacity: 0.8;
+  }
+
+  .card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+  }
+
+  .card-label {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  .card-value {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  .card-arrow {
+    color: var(--cyan);
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+  }
+
+  .card:hover .card-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* ── Services ── */
+  .services {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .tag {
+    padding: 6px 16px;
+    border: 1px solid rgba(0, 245, 255, 0.2);
+    border-radius: 2px;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+    cursor: default;
+    background: rgba(0, 245, 255, 0.02);
+  }
+
+  .tag:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    background: rgba(0, 245, 255, 0.06);
+    box-shadow: 0 0 12px rgba(0, 245, 255, 0.15);
+  }
+
+  /* ── Mono util ── */
+  .mono {
+    font-family: "Share Tech Mono", monospace;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    main {
+      padding: 48px 20px 32px;
+      gap: 48px;
+    }
+    .header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .stats {
+      gap: 20px;
+    }
+    .stat-num {
+      font-size: 1.5rem;
+    }
+    .footer {
+      padding: 20px 24px;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+  }
+</style>
+
+<script>
+  // ── Particles ──
+  const canvas = document.getElementById("particles") as HTMLCanvasElement;
+  const ctx = canvas.getContext("2d")!;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+
+  interface Particle {
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    size: number;
+    opacity: number;
+    fade: number;
+  }
+
+  const particles: Particle[] = Array.from({ length: 60 }, () => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.4,
+    size: Math.random() * 1.5 + 0.5,
+    opacity: Math.random() * 0.5 + 0.1,
+    fade: Math.random() > 0.5 ? 0.003 : -0.003,
+  }));
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.opacity += p.fade;
+
+      if (p.opacity <= 0.05 || p.opacity >= 0.65) p.fade *= -1;
+      if (p.x < 0) p.x = canvas.width;
+      if (p.x > canvas.width) p.x = 0;
+      if (p.y < 0) p.y = canvas.height;
+      if (p.y > canvas.height) p.y = 0;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0, 245, 255, ${p.opacity})`;
+      ctx.fill();
+    });
+
+    // Draw connections
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 120) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(0, 245, 255, ${0.08 * (1 - dist / 120)})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+
+    requestAnimationFrame(animateParticles);
+  }
+  animateParticles();
+
+  // ── Typewriter ──
+  const phrases = [
+    "Ми створюємо щось потужне...",
+    "Інновації. Швидкість. Надійність.",
+    "Ваш цифровий партнер майбутнього.",
+    "Слідкуйте за оновленнями.",
+  ];
+
+  let phraseIdx = 0;
+  let charIdx = 0;
+  let deleting = false;
+  let typingEl = document.getElementById("typewriter")!;
+
+  function type() {
+    const current = phrases[phraseIdx];
+    if (!deleting) {
+      typingEl.textContent = current.slice(0, ++charIdx);
+      if (charIdx === current.length) {
+        deleting = true;
+        setTimeout(type, 2200);
+        return;
+      }
+    } else {
+      typingEl.textContent = current.slice(0, --charIdx);
+      if (charIdx === 0) {
+        deleting = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+      }
+    }
+    setTimeout(type, deleting ? 40 : 70);
+  }
+  type();
+
+  // ── Progress bar ──
+  const TARGET = 73;
+  const fillEl = document.getElementById("progressFill")!;
+  const pctEl = document.getElementById("progressPct")!;
+
+  let current = 0;
+  function animateProgress() {
+    if (current < TARGET) {
+      current += 1;
+      fillEl.style.width = current + "%";
+      pctEl.textContent = current + "%";
+      setTimeout(animateProgress, 20);
+    }
+  }
+  setTimeout(animateProgress, 600);
+
+  // ── Counter animation ──
+  document.querySelectorAll<HTMLElement>(".stat-num").forEach((el) => {
+    const target = parseInt(el.dataset.target || "0", 10);
+    let count = 0;
+    const step = Math.ceil(target / 50);
+    const interval = setInterval(() => {
+      count = Math.min(count + step, target);
+      el.textContent = count + (target >= 100 ? "+" : "");
+      if (count >= target) clearInterval(interval);
+    }, 30);
+  });
+</script>
